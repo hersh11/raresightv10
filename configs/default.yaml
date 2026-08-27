@@ -1,0 +1,50 @@
+# Default configuration for the RareSight reference pipeline.
+# Every value here is also exposed as a CLI flag on the relevant script
+# (src/data/preprocess.py, src/eval/evaluate.py) — this file just
+# documents the defaults and gives you one place to record what you
+# actually ran, for the paper's "Experimental Setup" section.
+
+ontology:
+  hpo_obo: data/raw/hp-base.obo          # replace data/sample/ with the full data/raw/ download for a real run
+  hpo_hpoa: data/raw/phenotype.hpoa
+  genes_to_disease: data/raw/genes_to_disease.txt
+
+split:
+  seen_test_frac: 0.15
+  unseen_test_frac: 0.15
+  case_holdout_frac: 0.30     # fraction of each seen-test disease's cases held out for testing
+  min_cases_per_disease: 3    # must be >= k_shot + n_query for episodic sampling to work without heavy replacement
+  seed: 0
+
+knowledge_graph:
+  # restrict pretraining KG to train-split diseases only -- enforced in code
+  # (src/eval/evaluate.py), not just a config toggle; see Section 6.5 leakage control.
+  embed_dim: 64
+
+gnn_pretraining:
+  epochs: 100
+  lr: 0.01
+  neg_ratio: 1
+
+fewshot:
+  n_way: 5
+  k_shot: 2
+  n_query: 2
+  episodes: 2000
+  lr: 0.001
+
+retrieval:
+  rerank_top_k: 10
+  llm_model: claude-sonnet-4-6   # or any Anthropic/OpenAI-compatible model id; requires ANTHROPIC_API_KEY
+
+evaluation:
+  n_bootstrap: 2000
+  bootstrap_alpha: 0.05
+
+finetuned_llm_baseline:
+  base_model: meta-llama/Llama-3.2-1B-Instruct
+  epochs: 3
+  lora_r: 16
+  lora_alpha: 32
+  lr: 0.0002
+  batch_size: 4

@@ -1,0 +1,20 @@
+# Optional, heavier dependencies.
+# - transformers/accelerate/tokenizers: power BOTH the default local-model
+#   retrieval re-ranker (src/retrieval/reranker.py, backend="local", the
+#   default) AND src/baselines/finetuned_llm.py's LoRA fine-tuning. Needed
+#   for "raresight_full" to actually do retrieval re-ranking rather than
+#   silently no-op.
+# - peft/datasets: only needed for src/baselines/finetuned_llm.py (LoRA
+#   fine-tuning baseline), not for the local reranker.
+# - anthropic: only needed if you switch the reranker to backend="anthropic"
+#   (Claude API); requires ANTHROPIC_API_KEY to be set. Not needed for the
+#   default free/local path.
+#
+# Install with: pip install -r requirements-llm.txt --break-system-packages
+
+transformers>=4.44
+peft>=0.11
+accelerate>=0.30
+datasets>=2.19
+anthropic>=0.30
+tokenizers>=0.19
